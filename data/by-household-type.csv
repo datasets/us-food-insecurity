@@ -1,0 +1,29 @@
+characteristic_type,characteristic,food_insecure_pct_2023,food_insecure_pct_2024,change_points,significant_change
+All households,All households,13.5,13.7,0.2,no
+Household composition,With children < 18 years,17.9,18.4,0.5,no
+Household composition,With children < 6 years,17.9,17.8,-0.1,no
+Household composition,Married-couple families,11.1,10.9,-0.2,no
+Household composition,"Female head, no spouse",34.7,36.8,2.1,no
+Household composition,"Male head, no spouse",22.6,23.8,1.2,no
+Household composition,With no children < 18 years,11.9,11.9,0,no
+Household composition,More than one adult,9.5,9.4,-0.1,no
+Household composition,Women living alone,16.2,16.2,0,no
+Household composition,Men living alone,14,14.7,0.7,no
+Household composition,With adults age 65 and older,9.3,9.9,0.6,no
+Household composition,Adults > 65 living alone,11,11.3,0.3,no
+Race/ethnicity of household reference persons,"White, non-Hispanic",9.9,10.1,0.2,no
+Race/ethnicity of household reference persons,"Black, non-Hispanic",23.3,24.4,1.1,no
+Race/ethnicity of household reference persons,Hispanic,21.9,20.2,-1.7,no
+Race/ethnicity of household reference persons,"Other, non-Hispanic",12,11.9,-0.1,no
+Household income-to-poverty ratio,Under 1.00,38.7,39.4,0.7,no
+Household income-to-poverty ratio,Under 1.30,37.3,38.3,1,no
+Household income-to-poverty ratio,Under 1.85,33.5,32.8,-0.7,no
+Household income-to-poverty ratio,1.85 and over,7.5,7.9,0.4,no
+Area of residence,Inside metropolitan area,13.2,13.3,0.1,no
+Area of residence,In principal cities,15.9,16,0.1,no
+Area of residence,Not in principal cities,11.7,11.9,0.2,no
+Area of residence,Outside metropolitan area,15.4,15.9,0.5,no
+Census geographic region,Northeast,12,12.2,0.2,no
+Census geographic region,Midwest,13.4,13.3,-0.1,no
+Census geographic region,South,14.7,15,0.3,no
+Census geographic region,West,12.9,12.9,0,no

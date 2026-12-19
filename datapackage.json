@@ -1,0 +1,203 @@
+{
+  "name": "us-food-insecurity",
+  "title": "Food Insecurity in US Households since 2001",
+  "description": "13.7% of US households were food insecure at some time in 2024, the highest share since 2014 and up from a low of 10.2% in 2021; 5.4% had very low food security, meaning someone in the household ate less or skipped meals for lack of money. The share of households that were food insecure each year since 2001, and by household type for 2023 and 2024, from the USDA Economic Research Service.",
+  "licenses": [
+    {
+      "name": "US-PD",
+      "path": "https://www.usa.gov/government-works",
+      "title": "Public domain: a work of the US federal government (USDA Economic Research Service)"
+    }
+  ],
+  "sources": [
+    {
+      "title": "USDA Economic Research Service, Food Security in the U.S.: trends in the prevalence of food insecurity and very low food security (chart data)",
+      "path": "https://www.ers.usda.gov/media/6990/trends.xlsx"
+    },
+    {
+      "title": "USDA Economic Research Service, prevalence of food insecurity, 2023 and 2024 (chart data)",
+      "path": "https://www.ers.usda.gov/media/6987/insecurity.xlsx"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-19"
+  },
+  "resources": [
+    {
+      "name": "trends",
+      "path": "data/trends.csv",
+      "title": "Share of US households food insecure each year, 2001-2024",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year (estimates from the December Current Population Survey Food Security Supplement)."
+          },
+          {
+            "name": "food_insecure_pct",
+            "type": "number",
+            "description": "Households that were food insecure at some time in the year (low or very low food security), per cent of US households."
+          },
+          {
+            "name": "very_low_food_security_pct",
+            "type": "number",
+            "description": "Households with very low food security (eating patterns disrupted and food intake reduced for lack of money), per cent of US households."
+          }
+        ]
+      }
+    },
+    {
+      "name": "by-household-type",
+      "path": "data/by-household-type.csv",
+      "title": "Food insecurity by household characteristic, 2023 and 2024",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "characteristic_type",
+          "characteristic"
+        ],
+        "fields": [
+          {
+            "name": "characteristic_type",
+            "type": "string",
+            "description": "Kind of characteristic (household composition, race and ethnicity of the household reference person, income-to-poverty ratio, area of residence, region)."
+          },
+          {
+            "name": "characteristic",
+            "type": "string",
+            "description": "Household group."
+          },
+          {
+            "name": "food_insecure_pct_2023",
+            "type": "number",
+            "description": "Food insecure households in 2023, per cent of households in the group."
+          },
+          {
+            "name": "food_insecure_pct_2024",
+            "type": "number",
+            "description": "Food insecure households in 2024, per cent of households in the group."
+          },
+          {
+            "name": "change_points",
+            "type": "number",
+            "description": "Change from 2023 to 2024, percentage points."
+          },
+          {
+            "name": "significant_change",
+            "type": "string",
+            "description": "yes if ERS reports the change as statistically significant."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "trends",
+      "title": "13.7% of US households were food insecure in 2024, the most since 2014",
+      "description": "Share of US households that were food insecure at some time in the year, and with very low food security, per cent, 2001-2024 (USDA Economic Research Service).",
+      "resources": [
+        "trends"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "fold": [
+              "food_insecure_pct",
+              "very_low_food_security_pct"
+            ],
+            "as": [
+              "k",
+              "v"
+            ]
+          },
+          {
+            "calculate": "toNumber(datum.v)",
+            "as": "pct"
+          },
+          {
+            "calculate": "datum.k == 'food_insecure_pct' ? 'Food insecure' : 'Very low food security'",
+            "as": "Measure"
+          }
+        ],
+        "mark": {
+          "type": "line",
+          "strokeWidth": 2.5,
+          "point": false
+        },
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "quantitative",
+            "scale": {
+              "domainMin": 2001,
+              "nice": false
+            },
+            "axis": {
+              "title": null,
+              "format": "d",
+              "tickCount": 12
+            }
+          },
+          "y": {
+            "field": "pct",
+            "type": "quantitative",
+            "scale": {
+              "domainMin": 0
+            },
+            "axis": {
+              "title": "Share of US households (%)"
+            }
+          },
+          "color": {
+            "field": "Measure",
+            "type": "nominal",
+            "title": null,
+            "scale": {
+              "domain": [
+                "Food insecure",
+                "Very low food security"
+              ],
+              "range": [
+                "#111827",
+                "#c2410c"
+              ]
+            }
+          },
+          "tooltip": [
+            {
+              "field": "Measure"
+            },
+            {
+              "field": "yr",
+              "type": "quantitative",
+              "format": "d",
+              "title": "Year"
+            },
+            {
+              "field": "pct",
+              "type": "quantitative",
+              "format": ".1f",
+              "title": "%"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
