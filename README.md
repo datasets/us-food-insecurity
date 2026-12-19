@@ -2,7 +2,7 @@
 
 ## What stands out
 
-- **Food insecurity rose sharply after the pandemic aid ended**, from 10.2% of households in 2021 to 12.8% in 2022 and 13.7% in 2024, close to the levels after the 2008 recession (14.9% in 2011).
+- **Food insecurity has risen sharply since 2021**, from 10.2% of households in 2021 to 12.8% in 2022 and 13.7% in 2024, close to the levels after the 2008 recession (14.9% in 2011).
 - **More than a third of single mothers' households were food insecure in 2024** (36.8%), against 10.9% of married-couple families.
 - **Black and Hispanic households were twice as likely as white households to be food insecure** (24.4% and 20.2%, against 10.1%).
 
